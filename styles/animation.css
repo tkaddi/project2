@@ -1,0 +1,160 @@
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+
+    /* Одни и те же параметры для основного и запасного способа запуска. */
+    .membrane { --enter: unfold 1.65s .24s ease-in-out both; }
+    .space    { --enter: unfold 2.15s .28s ease-in-out both; }
+    .answer   { --enter: speak 1.35s .24s ease-in-out both; }
+
+    /* Один непрерывный участок шнура соединяет два соседних чертежа. */
+    .packet { animation: transmit 6s linear infinite; }
+    .call .packet { animation-delay: -2s; }
+    .booth .packet { animation-delay: -4s; }
+    .space .packet { animation-delay: -1s; }
+
+    .satellite {
+        transform: translate(calc(437px * (cos(var(--angle)) - 1)), calc(136px * sin(var(--angle))));
+        animation: orbit 18s linear infinite;
+    }
+
+    .guides, .field-lines, .direct { transition: opacity .46s ease; }
+    .assembly { transition: --closed .96s ease-in-out; }
+    .vibration { animation: vibrate .25s ease-in-out infinite alternate; }
+    .scanner { animation: scan 6s ease-in-out infinite; }
+    .rings { transform-origin: 440px 398px; animation: field 3s ease-in-out infinite alternate; }
+    .stars { animation: glimmer 4.5s ease-in-out infinite alternate; }
+    .ping { animation: pulse 3s ease-out infinite; }
+    .destination .ping { animation-delay: -1.5s; }
+    .sound-waves { transform-origin: 520px 248px; animation: echo 1.8s ease-out infinite; }
+
+    /* Почти весь чертёж должен войти в кадр. После запуска прокрутку
+       можно остановить, движение продолжится в своём темпе. */
+    .art {
+        --window: entry 88% exit 12%;
+    }
+
+    /* На телефоне короткий рисунок сначала поднимается от края экрана. */
+    @media (max-aspect-ratio: 2/3) {
+        .field:not(.answer) .art {
+            --window: entry calc(88% + 12svh) exit calc(12% - 12svh);
+        }
+    }
+
+    /* В низком окне график делит экран с заголовком. */
+    @media (min-aspect-ratio: 2/1) {
+        .graph { --window: entry 82% exit 18%; }
+    }
+
+    @supports (timeline-trigger: --drawing view() contain / cover) and (trigger-scope: --drawing) and (animation-trigger: --drawing play reset) {
+        .field {
+            trigger-scope: --drawing;
+        }
+
+        .art {
+            timeline-trigger: --drawing view() var(--window) / cover;
+        }
+
+        .membrane .art, .space .art, .answer .word {
+            animation: var(--enter);
+        }
+
+        /* Сброс только после полного ухода рисунка за край окна. */
+        .membrane .art, .space .art, .word,
+        .scanner, .rings, .stars, .ping, .sound-waves {
+            animation-trigger: --drawing play reset;
+        }
+
+        .field:not(.call) .packet {
+            animation-trigger: --drawing play;
+        }
+    }
+
+    /* В браузерах с view(), но без триггеров, видимость управляет
+       паузой. Первый кадр ждёт у края, пока рисунок не войдёт в окно. */
+    @supports (animation-timeline: view()) and (not (animation-trigger: --drawing play reset)) {
+        .art {
+            container-name: drawing;
+            animation: visible auto, ready auto;
+            animation-timeline: view();
+            animation-range: cover, var(--window);
+        }
+
+        @container drawing style(--visible: yes) {
+            .assembly, .guides, .passage, .word { animation: var(--enter); }
+        }
+
+        @container drawing not style(--ready: yes) {
+            .assembly, .guides, .passage, .word,
+            .scanner, .rings, .stars, .ping, .sound-waves {
+                animation-play-state: paused;
+            }
+        }
+    }
+}
+
+@keyframes visible {
+    from, to { --visible: yes; }
+}
+
+@keyframes ready {
+    from, to { --ready: yes; }
+}
+
+@keyframes unfold {
+    from { --spread: 0; }
+    to { --spread: 1; }
+}
+
+@keyframes transmit {
+    0% { stroke-dashoffset: 0; opacity: 0; }
+    3%, 97% { opacity: 1; }
+    100% { stroke-dashoffset: -1000; opacity: 0; }
+}
+
+@keyframes orbit {
+    from { --angle: 0deg; }
+    to { --angle: 360deg; }
+}
+
+@keyframes vibrate {
+    to { transform: translate(calc(var(--open) * 5px), calc(var(--open) * -2.17px)); }
+}
+
+@keyframes scan {
+    0% { transform: translateX(40px); opacity: 0; }
+    9%, 91% { opacity: 1; }
+    100% { transform: translateX(840px); opacity: 0; }
+}
+
+@keyframes field {
+    from { transform: scale(.96, 1.04); }
+    to { transform: scale(1.04, .96); }
+}
+
+@keyframes glimmer {
+    from { opacity: .46; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { opacity: 0; transform: scale(.7); }
+    14% { opacity: .9; }
+    100% { opacity: 0; transform: scale(2.5); }
+}
+
+@keyframes echo {
+    0% { opacity: 0; transform: scale(.75); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.25); }
+}
+
+@keyframes speak {
+    from { clip-path: inset(0 0 0 72%); }
+    to { clip-path: inset(0); }
+}

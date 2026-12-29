@@ -1,0 +1,147 @@
+/* За 100 cqw принимаем ширину плаката. Размеры рисунков задаём от неё. */
+.poster {
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    max-width: min(2600px, max(600px, 195svh));
+    margin-inline: auto;
+}
+
+.poster::after {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    content: "";
+    background-image: url("../assets/paper.webp");
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: .058;
+}
+
+/* Вертикальные сдвиги нужны и рисункам, и соединяющему их проводу.
+   Для экрана 16:9 один чертёж занимает ровно высоту окна. */
+.field {
+    position: relative;
+    --wire: max(1.5px, .204cqw);
+    --left: 5.4cqw;
+    --sheet: clamp(51cqw, 100svh, 64cqw);
+    --intro: var(--sheet);
+    --phone-y: calc((var(--intro) - 50cqw) / 2);
+    --parts-y: calc((var(--sheet) - 49cqw) / 2);
+    --graph-y: calc((var(--sheet) - 51cqw) / 2);
+    --booth-y: var(--graph-y);
+    --space-y: var(--parts-y);
+    height: var(--sheet);
+}
+
+.call {
+    height: var(--intro);
+    --shift: var(--phone-y);
+    --next: var(--parts-y);
+}
+
+.membrane { --shift: var(--parts-y); --next: var(--graph-y); }
+.signal   { --shift: var(--graph-y); --next: var(--booth-y); }
+.booth    { --shift: var(--booth-y); --next: var(--space-y); }
+.space    { --shift: var(--space-y); --next: var(--parts-y); }
+.answer   { --shift: var(--parts-y); }
+
+.field > span[id] {
+    position: absolute;
+    top: 0;
+}
+
+.mark, .art, .copy, .plate, .cable, .index {
+    position: absolute;
+}
+
+.art {
+    fill: currentColor;
+    overflow: visible;
+}
+
+.field > .art, .field > .plate, .mark, .index,
+.call .copy, .signal .copy {
+    margin-top: var(--shift);
+}
+
+.copy {
+    left: var(--left);
+    width: 41cqw;
+    z-index: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    text-transform: uppercase;
+}
+
+/* Вся иллюстрация служит кнопкой. Нативный checkbox доступен с клавиатуры. */
+.plate {
+    user-select: none;
+    aspect-ratio: 880 / 800;
+}
+
+.plate input {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.plate .art {
+    width: 100%;
+}
+
+/* Начало и конец каждого viewBox совпадают с высотой разъёмов.
+   До следующего разъёма остаётся высота текущего листа минус верхний
+   отступ плюс отступ на следующем листе. Масштаб рисунков не меняется. */
+.cable {
+    --start: calc(var(--shift) + var(--outlet));
+    --end: calc(var(--next) + var(--inlet));
+    top: var(--start);
+    height: calc(100% - var(--start) + var(--end));
+    pointer-events: none;
+    left: 0;
+    width: 100%;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: var(--wire);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    overflow: visible;
+}
+
+.call .cable { stroke-width: max(1.85px, .32cqw); }
+
+.packet {
+    stroke-width: 9.5;
+    stroke-dasharray: .01 999.99;
+    opacity: 0;
+}
+
+.narrow .packet {
+    stroke-width: 20;
+}
+
+.narrow {
+    display: none;
+}
+
+.cable path {
+    vector-effect: non-scaling-stroke;
+}
+
+/* Координаты разъёмов относительно начала рисунка в каждом из двух листов. */
+.call .wide        { --outlet: 39.306cqw; --inlet: 44.054cqw; }
+.membrane .wide    { --outlet: 23.6cqw;   --inlet: 32.91cqw; }
+.signal .wide      { --outlet: 32.91cqw;  --inlet: 34.92cqw; }
+.booth .wide       { --outlet: 15.28cqw;  --inlet: 31.95cqw; }
+.space .wide       { --outlet: 17.32cqw;  --inlet: 43.9cqw; }
+
+.call .narrow      { --outlet: 131.99cqw; --inlet: 131.89cqw; }
+.membrane .narrow  { --outlet: 96.3cqw;   --inlet: 65cqw; }
+.signal .narrow    { --outlet: 65cqw;     --inlet: 112.6cqw; }
+.booth .narrow     { --outlet: 79.24cqw;  --inlet: 108.59cqw; }
+.space .narrow     { --outlet: 82.41cqw;  --inlet: 131.9cqw; }

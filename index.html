@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1e7">
+    <meta name="description" content="Анатомия звонка. Путь голосового сообщения от Земли до Андромеды в шести чертежах TELEPHONE.">
+    <title>Анатомия звонка — TELEPHONE</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/scenes.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/animation.css">
+</head>
+<body>
+<main class="poster">
+    <!-- 01. Обложка. Кабель выходит из трубки и продолжается на следующем чертеже. -->
+    <section class="field call" id="call" aria-labelledby="title-call">
+        <span id="part-1" aria-hidden="true"></span>
+        <img class="mark" src="assets/mark.svg" alt="TELEPHONE">
+        <div class="copy">
+            <h1 id="title-call">Анатомия<br>звонка</h1>
+            <p>Что происходит, когда вы<br>передаёте <em>сообщение?</em></p>
+        </div>
+
+        <svg preserveAspectRatio="none" class="cable wide" aria-hidden="true" viewBox="0 393.06 1000 547.48">
+            <path id="link-1" pathLength="1000" d="M355.1 393.06H55Q27 393.06 27 421V926Q27 951 52 951H99Q110.6 951 110.6 940.54"/>
+            <use href="#link-1" class="packet"/>
+        </svg>
+        <svg preserveAspectRatio="none" class="cable narrow" aria-hidden="true" viewBox="0 1319.9 1000 1609">
+            <path id="link-1-m" pathLength="1000" d="M69.1 1319.9H60Q30 1319.9 30 1349.9V2912Q30 2952 70 2952H182Q204.9 2952 204.9 2928.9"/>
+            <use href="#link-1-m" class="packet"/>
+        </svg>
+
+        <svg class="art" viewBox="0 0 880 800" role="img" aria-label="Трубка на фоне красного диска. Сверху динамик, снизу микрофон.">
+            <circle class="sun" cx="441" cy="400" r="272"/>
+            <g class="orbit">
+                <image href="assets/orbit.svg" width="880" height="800"/>
+                <g transform="translate(441 400) rotate(-29)">
+                    <circle class="satellite" cx="437" cy="0" r="9"/>
+                </g>
+            </g>
+            <g transform="translate(355 324) rotate(36) scale(1.18)">
+                <g transform="translate(19 358) rotate(-36)">
+                    <image class="wide" href="assets/cord.svg" x="-410" y="-16" width="417" height="113"/>
+                    <image class="narrow" href="assets/cord-small.svg" x="-95" y="-20" width="100" height="60"/>
+                </g>
+                <g id="parts">
+                    <image href="assets/body.webp" x="-59.67" y="-314.67" width="233.67" height="678.33"/>
+                    <g class="microphone">
+                        <image class="capsule" href="assets/internalsB.webp" x="44.67" y="158.67" width="116.67" height="138.67"/>
+                        <g class="diaphragm">
+                            <g class="vibration">
+                                <image href="assets/membraneB.webp" x="84.67" y="168.67" width="75" height="108"/>
+                                <ellipse class="membrane-ring" cx="123" cy="222" rx="44" ry="59" transform="rotate(-13 123 222)"/>
+                            </g>
+                        </g>
+                        <image class="grille" href="assets/grilleB.webp" x="86.67" y="157.33" width="88.33" height="123.33"/>
+                        <image class="cap" href="assets/capB.webp" x="56.33" y="118.33" width="153" height="198.33"/>
+                    </g>
+                    <g class="speaker">
+                        <image class="capsule" href="assets/internalsA.webp" x="44.67" y="-297" width="116.67" height="138.67"/>
+                        <image class="diaphragm" href="assets/membraneA.webp" x="84.67" y="-276.33" width="75" height="108"/>
+                        <image class="grille" href="assets/grilleA.webp" x="86.67" y="-280.33" width="88.33" height="123.33"/>
+                        <image class="cap" href="assets/capA.webp" x="56.33" y="-316.33" width="153" height="198.33"/>
+                    </g>
+                </g>
+            </g>
+            <g class="notes intro-notes">
+                <path d="M96 106H288L400 219H552"/>
+                <circle cx="552" cy="219" r="5"/>
+                <text x="96" y="91">01 / ДИНАМИК</text>
+                <path d="M824 661H603L378 595"/>
+                <circle cx="378" cy="595" r="5"/>
+                <text x="824" y="647" text-anchor="end">02 / МИКРОФОН</text>
+            </g>
+        </svg>
+
+        <nav class="index" aria-label="Чертежи">
+            <div class="ruler">
+                <a href="#call" aria-label="01. Трубка">01</a>
+                <a href="#membrane" aria-label="02. Мембрана">02</a>
+                <a href="#signal" aria-label="03. Сигнал">03</a>
+                <a href="#booth" aria-label="04. Будка">04</a>
+                <a href="#space" aria-label="05. Пятое измерение">05</a>
+                <a href="#answer" aria-label="06. Ответ">06</a>
+            </div>
+        </nav>
+    </section>
+
+    <!-- 02. Нажатие на рисунок собирает и разбирает трубку. -->
+    <section class="field membrane" id="membrane" aria-labelledby="title-membrane">
+        <span id="part-2" aria-hidden="true"></span>
+        <div class="copy">
+            <h2 id="title-membrane">Дрожит<br>мембрана</h2>
+            <p>Голос заставляет дрожать тонкую мембрану микрофона. Чем громче звук, тем сильнее колебания.</p>
+        </div>
+
+        <svg preserveAspectRatio="none" class="cable wide" aria-hidden="true" viewBox="0 236 1000 583.1">
+            <path id="link-2" pathLength="1000" d="M459 236L491 222Q516 211 516 237V436Q516 466 486 466H50Q27 466 27 489V795.1Q27 819.1 51 819.1H67.27"/>
+            <use href="#link-2" class="packet"/>
+        </svg>
+        <svg preserveAspectRatio="none" class="cable narrow" aria-hidden="true" viewBox="0 963 1000 1197">
+            <path id="link-2-m" pathLength="1000" d="M816 963L918 919Q970 896 970 949V1318Q970 1368 920 1368H81Q30 1368 30 1419V2125Q30 2160 65 2160H72.73"/>
+            <use href="#link-2-m" class="packet"/>
+        </svg>
+
+        <label class="plate">
+            <input type="checkbox" id="assemble" aria-label="Собрать трубку" autocomplete="off">
+            <svg class="art" viewBox="0 0 880 800" role="img" aria-label="Корпус, два капсюля, мембрана и решётки в разрезе">
+                <g class="guides">
+                    <image href="assets/guides.svg" width="880" height="800"/>
+                    <g class="notes">
+                        <text x="374" y="77">01 / ДИНАМИК</text>
+                        <path d="M374 91H512L470 188"/>
+                        <text x="823" y="616" text-anchor="end">02 / МИКРОФОН</text>
+                        <path d="M823 585H733L708 473"/>
+                        <path class="accent" d="M425 680H514L521 533"/>
+                        <text class="accent" x="425" y="711">МЕМБРАНА</text>
+                    </g>
+                </g>
+                <g class="trace" transform="translate(265 592) rotate(-23.5) scale(.665 .16)">
+                    <image href="assets/wave.svg" y="-240" width="800" height="480"/>
+                    <path d="M0 0H800" class="line"/>
+                </g>
+                <g class="assembly">
+                    <use href="#parts" transform="translate(133 385) scale(.97)"/>
+                </g>
+            </svg>
+        </label>
+    </section>
+
+    <!-- 03. Осциллограмма слова «сообщение» за одну секунду. -->
+    <section class="field signal" id="signal" aria-labelledby="title-signal">
+        <span id="part-3" aria-hidden="true"></span>
+        <div class="copy">
+            <h2 id="title-signal">От звука <br>к сигналу</h2>
+        </div>
+
+        <svg preserveAspectRatio="none" class="cable wide" aria-hidden="true" viewBox="0 329.1 1000 530.1">
+            <path id="link-3" pathLength="1000" d="M932.73 329.1H949Q973 329.1 973 353.1V814Q973 833 954 833H932Q913.75 833 913.75 851.25V859.2"/>
+            <use href="#link-3" class="packet"/>
+        </svg>
+        <svg preserveAspectRatio="none" class="cable narrow" aria-hidden="true" viewBox="0 650 1000 1456">
+            <path id="link-3-m" pathLength="1000" d="M927.27 650H935Q970 650 970 685V2006Q970 2056 920 2056H884Q837.5 2056 837.5 2102.5V2106"/>
+            <use href="#link-3-m" class="packet"/>
+        </svg>
+
+        <svg class="art graph" viewBox="0 0 880 320" preserveAspectRatio="none" role="img" aria-label="Амплитуда голоса при произнесении слова «сообщение» за одну секунду">
+            <defs>
+                <pattern id="fine" width="10" height="10" x="40" y="40" patternUnits="userSpaceOnUse">
+                    <path d="M0 10V0H10" class="grid minor"/>
+                </pattern>
+                <pattern id="square" width="50" height="40" x="40" y="40" patternUnits="userSpaceOnUse">
+                    <rect width="50" height="40" fill="url(#fine)"/>
+                    <path d="M0 40V0H50" class="grid"/>
+                </pattern>
+            </defs>
+            <rect x="40" y="40" width="800" height="240" fill="url(#square)" stroke="currentColor" stroke-width=".85"/>
+            <g class="axis">
+                <text x="40" y="25">АМПЛИТУДА</text>
+                <text x="840" y="25" text-anchor="end">T, МС</text>
+                <g text-anchor="middle" class="values">
+                    <text x="40" y="306">0</text>
+                    <text x="140" y="306">125</text>
+                    <text x="240" y="306">250</text>
+                    <text x="340" y="306">375</text>
+                    <text x="440" y="306">500</text>
+                    <text x="540" y="306">625</text>
+                    <text x="640" y="306">750</text>
+                    <text x="740" y="306">875</text>
+                    <text x="840" y="306">1000</text>
+                </g>
+                <g text-anchor="end" class="values">
+                    <text x="31" y="44">1</text>
+                    <text x="31" y="149">0</text>
+                    <text x="31" y="284">−1</text>
+                </g>
+            </g>
+            <path d="M40 160H840" class="line"/>
+            <image href="assets/wave.svg" x="40" y="40" width="800" height="240" preserveAspectRatio="none"/>
+            <g class="scanner">
+                <path d="M0 40V280" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M-5 31H5L0 40Z"/>
+            </g>
+        </svg>
+    </section>
+
+    <!-- 04. Часть витков проходит за будкой, часть перед ней. -->
+    <section class="field booth" id="booth" aria-labelledby="title-booth">
+        <span id="part-4" aria-hidden="true"></span>
+        <div class="copy">
+            <h2 id="title-booth">Будка —<br>антенна</h2>
+            <p>Сигнал идёт по стойкам будки. Весь каркас работает как одна пространственная антенна.</p>
+        </div>
+
+        <svg preserveAspectRatio="none" class="cable wide" aria-hidden="true" viewBox="0 152.8 1000 676.7">
+            <path id="link-4" pathLength="1000" d="M516.25 152.8C516.25 126 480 126 480 152.8V454Q480 480 454 480H54Q27 480 27 507V809.5Q27 829.5 47 829.5H53.72"/>
+            <use href="#link-4" class="packet"/>
+        </svg>
+        <svg preserveAspectRatio="none" class="cable narrow" aria-hidden="true" viewBox="0 792.4 1000 1763.5">
+            <path id="link-4-m" pathLength="1000" d="M162.5 792.4C162.5 714 30 714 30 792.4V2505.9Q30 2555.9 80 2555.9H103.18"/>
+            <use href="#link-4-m" class="packet"/>
+        </svg>
+
+        <label class="plate">
+            <input type="checkbox" id="hide-field" aria-label="Скрыть поле вокруг будки" autocomplete="off">
+            <svg class="art" viewBox="0 0 880 800" role="img" aria-label="Красная спираль огибает каркас телефонной будки">
+                <defs>
+                    <path id="spiral" pathLength="100" d="M110 237 C110 296 258 317 440 300 C622 283 770 235 770 208 C770 180 622 185 440 233 C258 281 110 356 110 415 C110 473 258 495 440 478 C622 461 770 413 770 385 C770 358 622 363 440 411 C258 459 110 534 110 592 C110 651 258 673 440 656 C622 639 770 590 770 563"/>
+                </defs>
+                <g class="field-lines">
+                    <image class="rings" href="assets/field.svg" width="880" height="800"/>
+                    <use href="#spiral" class="coil"/>
+                </g>
+                <path class="coil direct" d="M110 237Q110 271 144 271H308L606 605H728Q770 605 770 563"/>
+                <image href="assets/booth.svg" x="205" y="57" width="475" height="684"/>
+                <circle cx="231" cy="134" r="6" class="accent"/>
+                <circle cx="648" cy="127" r="6" class="accent"/>
+                <g class="field-lines" stroke-dasharray="20 20">
+                    <use href="#spiral" class="coil halo"/>
+                    <use href="#spiral" class="coil"/>
+                </g>
+                <g class="notes">
+                    <text x="79" y="88">КАРКАС</text>
+                    <path d="M80 101H159L229 168"/>
+                    <g class="field-lines">
+                        <text x="814" y="689" text-anchor="end">ПОЛЕ</text>
+                        <path d="M817 657H758L696 590"/>
+                    </g>
+                </g>
+            </svg>
+        </label>
+    </section>
+
+    <!-- 05. Галактики и красная линия движутся вместе с изгибом сетки. -->
+    <section class="field space" id="space" aria-labelledby="title-space">
+        <span id="part-5" aria-hidden="true"></span>
+        <div class="copy">
+            <h2 id="title-space">Пятое<br>измерение</h2>
+            <p>TELEPHONE сгибает пространство. Так голос идёт от Земли до Андромеды коротким путём.</p>
+        </div>
+
+        <svg preserveAspectRatio="none" class="cable wide" aria-hidden="true" viewBox="0 173.2 1000 755.8">
+            <path id="link-5" pathLength="1000" d="M497.28 173.2Q518 173.2 518 194.2V440Q518 464 542 464H949Q973 464 973 488V923Q973 951 945 951H898Q876.4 951 876.4 929"/>
+            <use href="#link-5" class="packet"/>
+        </svg>
+        <svg preserveAspectRatio="none" class="cable narrow" aria-hidden="true" viewBox="0 824.1 1000 1969.9">
+            <path id="link-5-m" pathLength="1000" d="M896.82 824.1H920Q970 824.1 970 874.1V2767Q970 2837 900 2837H825Q784.2 2837 784.2 2794"/>
+            <use href="#link-5-m" class="packet"/>
+        </svg>
+
+        <svg class="art" viewBox="0 0 880 800" role="img" aria-label="Млечный Путь и Андромеда на сгибающейся координатной сетке">
+            <defs>
+                <g id="strip">
+                    <path vector-effect="non-scaling-stroke" d="M0-1H1 M0-.8H1 M0-.6H1 M0-.4H1 M0-.2H1 M0 0H1 M0 .2H1 M0 .4H1 M0 .6H1 M0 .8H1 M0 1H1 M0-1V1"/>
+                </g>
+            </defs>
+            <g class="passage">
+                <g class="geometry">
+                    <g class="firmament">
+                        <image class="stars" href="assets/stars.svg" width="880" height="800"/>
+                        <g class="mesh">
+                            <!-- Один сегмент сетки на каждый шаг от −12 до 12. -->
+                            <use href="#strip" class="strip" style="--i: -12"/>
+                            <use href="#strip" class="strip" style="--i: -11"/>
+                            <use href="#strip" class="strip" style="--i: -10"/>
+                            <use href="#strip" class="strip" style="--i: -9"/>
+                            <use href="#strip" class="strip" style="--i: -8"/>
+                            <use href="#strip" class="strip" style="--i: -7"/>
+                            <use href="#strip" class="strip" style="--i: -6"/>
+                            <use href="#strip" class="strip" style="--i: -5"/>
+                            <use href="#strip" class="strip" style="--i: -4"/>
+                            <use href="#strip" class="strip" style="--i: -3"/>
+                            <use href="#strip" class="strip" style="--i: -2"/>
+                            <use href="#strip" class="strip" style="--i: -1"/>
+                            <use href="#strip" class="strip" style="--i: 0"/>
+                            <use href="#strip" class="strip" style="--i: 1"/>
+                            <use href="#strip" class="strip" style="--i: 2"/>
+                            <use href="#strip" class="strip" style="--i: 3"/>
+                            <use href="#strip" class="strip" style="--i: 4"/>
+                            <use href="#strip" class="strip" style="--i: 5"/>
+                            <use href="#strip" class="strip" style="--i: 6"/>
+                            <use href="#strip" class="strip" style="--i: 7"/>
+                            <use href="#strip" class="strip" style="--i: 8"/>
+                            <use href="#strip" class="strip" style="--i: 9"/>
+                            <use href="#strip" class="strip" style="--i: 10"/>
+                            <use href="#strip" class="strip" style="--i: 11"/>
+                            <path class="edge" style="--i: 12" d="M-72-70L72 70"/>
+                        </g>
+                    </g>
+                    <g class="galaxies">
+                        <g class="galaxy" style="--i: -12">
+                            <image href="assets/galaxy-a.webp" x="-155" y="-103.5" width="310" height="207" transform="rotate(-21)"/>
+                        </g>
+                        <g class="galaxy" style="--i: 12">
+                            <image href="assets/galaxy-b.webp" x="-160" y="-106.5" width="320" height="213" transform="rotate(19)"/>
+                        </g>
+                    </g>
+                    <g class="notes space-notes">
+                        <path d="M55 667H145 M820 130H706"/>
+                        <path class="leader" style="--i: -12" d="M0 0H1" vector-effect="non-scaling-stroke"/>
+                        <path class="leader" style="--i: 12" d="M0 0H1" vector-effect="non-scaling-stroke"/>
+                        <text x="55" y="705">МЛЕЧНЫЙ ПУТЬ</text>
+                        <text x="820" y="114" text-anchor="end">АНДРОМЕДА</text>
+                    </g>
+                    <g class="route">
+                        <path class="from" d="M0 0H1" vector-effect="non-scaling-stroke"/>
+                        <path class="shortcut" d="M0 0H1" vector-effect="non-scaling-stroke"/>
+                        <path class="to" d="M0 0H1" vector-effect="non-scaling-stroke"/>
+                        <g class="origin"><circle r="10"/><circle class="ping" r="15"/></g>
+                        <g class="destination"><circle r="10"/><circle class="ping" r="15"/></g>
+                    </g>
+                </g>
+            </g>
+        </svg>
+    </section>
+
+    <!-- 06. Вторая трубка повторяет первую. Надпись меняет цвет внутри диска. -->
+    <section class="field answer" id="answer" aria-labelledby="title-answer">
+        <span id="part-6" aria-hidden="true"></span>
+        <div class="copy">
+            <h2 id="title-answer">Вас<br>слышно</h2>
+            <p>В другой галактике мембрана динамика повторяет колебания. Из трубки звучит ваш голос.</p>
+        </div>
+
+        <svg class="art" viewBox="0 0 880 800" role="img" aria-label="Из динамика второй трубки выходит слово «Сообщение»">
+            <defs>
+                <circle id="disc" cx="608" cy="415" r="240"/>
+                <clipPath id="inside"><use href="#disc"/></clipPath>
+                <text id="message" x="18" y="454" textLength="611" lengthAdjust="spacingAndGlyphs">СООБЩЕНИЕ</text>
+            </defs>
+            <use href="#disc" class="sun"/>
+            <path d="M346 350A270 270 0 1 1 346 480" fill="none" stroke="currentColor" stroke-dasharray="3 6"/>
+            <path class="sound-waves" d="M491 193Q454 236 483 285M467 175Q418 238 455 303M442 156Q380 234 426 320"/>
+            <path class="voice" d="M612 409.33C678 409.33 660 295 593 218"/>
+            <use href="#parts" transform="translate(740 401) rotate(.8) scale(-.92 .92)"/>
+            <g class="word">
+                <use href="#message" class="accent"/>
+                <use href="#message" clip-path="url(#inside)" class="light"/>
+            </g>
+        </svg>
+    </section>
+</main>
+</body>
+</html>

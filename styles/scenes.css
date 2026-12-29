@@ -1,0 +1,401 @@
+/* Сцены 02 и 05 в статичном виде раскрыты. В движении --spread идёт от 0 до 1. */
+@property --spread {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+/* 01. Обложка и линейка с шестью ссылками */
+.mark {
+    top: 1.16cqw;
+    left: var(--left);
+    width: 1.39cqw;
+}
+
+.call .copy {
+    top: 11.65cqw;
+    width: 45cqw;
+    transform: none;
+}
+
+h1 {
+    font-size: 7.62cqw;
+    line-height: 1.025;
+}
+
+.call p {
+    font-size: 1.94cqw;
+    line-height: 1.28;
+    margin-top: 1.85cqw;
+    max-width: none;
+}
+
+.call .art {
+    top: 4.6cqw;
+    left: 52.8cqw;
+    width: 43.4cqw;
+}
+
+.index {
+    top: 43.9cqw;
+    inset-inline: var(--left);
+    padding-top: 1.75cqw;
+    border-top: 1px solid;
+}
+
+.ruler {
+    width: 58.4cqw;
+    margin-inline: auto;
+    background: url("../assets/ruler.svg") center top / 100% 1.1cqw no-repeat;
+    display: flex;
+    justify-content: space-between;
+}
+
+.ruler a {
+    width: 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-top: 1.27cqw;
+    font-size: max(1cqw, 12px);
+    line-height: 1.2;
+    -webkit-text-stroke: .02em;
+}
+
+.ruler a::before {
+    content: "";
+    position: absolute;
+    width: max(44px, 7cqw);
+    height: 3.7cqw;
+    min-height: 44px;
+    top: -.55cqw;
+}
+
+.ruler a::after {
+    content: "";
+    position: absolute;
+    top: -.25cqw;
+    width: .54cqw;
+    height: 1.46cqw;
+    background: radial-gradient(circle closest-side, currentColor 95%, transparent) top / 100% .54cqw no-repeat,
+                linear-gradient(currentColor, currentColor) bottom / .14cqw 88% no-repeat;
+    opacity: 0;
+}
+
+.ruler a:first-child, .ruler a:is(:hover, :focus-visible) {
+    color: var(--red);
+}
+
+.ruler a:first-child::after, .ruler a:is(:hover, :focus-visible)::after {
+    opacity: 1;
+}
+
+.ruler:has(a:not(:first-child):is(:hover, :focus-visible)) a:first-child {
+    color: var(--ink);
+}
+
+.ruler:has(a:not(:first-child):is(:hover, :focus-visible)) a:first-child::after {
+    opacity: 0;
+}
+
+.ruler a:focus-visible {
+    outline: none;
+}
+
+/* 02. Детали смещаются вдоль осей динамика и микрофона */
+.membrane .plate {
+    left: 2.2cqw;
+    top: 1.2cqw;
+    width: 51.5cqw;
+}
+
+.membrane .copy {
+    left: 54.2cqw;
+}
+
+@property --open {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --closed {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+.assembly {
+    --open: calc(var(--spread, 1) * (1 - var(--closed, 0)));
+    transform: rotate(calc((1 - var(--open)) * 26deg));
+    transform-origin: 151.43px 732.26px;
+}
+
+#assemble:checked + .art .assembly {
+    --closed: 1;
+}
+
+.guides {
+    opacity: clamp(0, calc(var(--spread, 1) * 2.5 - 1.5), 1);
+}
+
+#assemble:checked + .art .guides {
+    opacity: 0;
+}
+
+.microphone { --axis: -.435; }
+.speaker { --axis: .435; }
+
+.capsule, .diaphragm, .grille, .cap {
+    --travel: calc(var(--distance) * var(--open));
+    translate: var(--travel) calc(var(--travel) * var(--axis));
+}
+
+.microphone .capsule { --distance: 138px; }
+.microphone .diaphragm { --distance: 261px; }
+.microphone .grille { --distance: 390px; }
+.microphone .cap { --distance: 490px; }
+.speaker .capsule { --distance: 63px; }
+.speaker .diaphragm { --distance: 120px; }
+.speaker .grille { --distance: 181px; }
+.speaker .cap { --distance: 246px; }
+
+.membrane-ring {
+    stroke: var(--red);
+    stroke-width: 3;
+    fill: none;
+    opacity: clamp(0, calc(var(--open, 0) * 3 - 2), 1);
+}
+
+/* 03. Осциллограмма */
+.signal .copy {
+    top: 4.9cqw;
+    width: 89.2cqw;
+    transform: none;
+}
+
+.signal h2 {
+    font-size: 7.97cqw;
+}
+
+.signal br {
+    display: none;
+}
+
+.graph {
+    top: 15.6cqw;
+    left: 2.4cqw;
+    width: 95.2cqw;
+    height: 34.61818cqw;
+}
+
+.grid {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: .8;
+    opacity: .56;
+}
+
+.minor {
+    stroke-width: .45;
+    opacity: .32;
+}
+
+.axis text {
+    font-size: 10.5px;
+    stroke-width: .15;
+}
+
+.values text {
+    font-size: 9.5px;
+}
+
+.scanner {
+    transform: translateX(40px);
+}
+
+/* 04. Пространственная антенна */
+.booth .plate {
+    left: 45cqw;
+    top: 1cqw;
+    width: 53cqw;
+}
+
+.booth h2 {
+    font-size: 7.84cqw;
+}
+
+.coil {
+    stroke: var(--red);
+    stroke-width: 3.4;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.direct {
+    opacity: 0;
+}
+
+#hide-field:checked + .art .field-lines {
+    opacity: 0;
+}
+
+#hide-field:checked + .art .direct {
+    opacity: 1;
+}
+
+.halo {
+    stroke: var(--paper);
+    stroke-width: 7;
+}
+
+/* 05. Сетка изгибается между двумя точками.
+   Номер полосы --i проставлен в SVG от −12 до 12. */
+.space .copy {
+    left: 54.2cqw;
+}
+
+.space .art {
+    top: 2cqw;
+    left: 2.4cqw;
+    width: 50.3cqw;
+}
+
+.space h2 {
+    font-size: 6.27cqw;
+}
+
+.geometry {
+    /* При полном изгибе оставляем зазор между галактиками. */
+    --fold: calc(.92 * var(--spread, 1));
+    --half-x: calc(275 - 233 * var(--fold));
+    --half-y: calc(128 - 82 * var(--fold));
+    --middle: calc(396 + 127 * var(--fold));
+    --ax: calc(440 - var(--half-x));
+    --ay: calc(var(--middle) + var(--half-y));
+    --bx: calc(440 + var(--half-x));
+    --by: calc(var(--middle) - var(--half-y));
+}
+
+.mesh {
+    stroke: var(--ink);
+    stroke-width: clamp(.49px, .06vw, 1.2px);
+    stroke-opacity: .68;
+    fill: none;
+}
+
+.strip:nth-child(4n + 1) {
+    stroke-opacity: .95;
+}
+
+/* Точки сетки образуют кривую. Те же координаты задают положение
+   галактик и концы выносных линий. Один шаг равен 1/24 ширины сетки. */
+.strip, .edge, .leader, .galaxy {
+    --u: calc(var(--i) / 12);
+    --x: calc(440 + var(--half-x) * var(--u) + 139 * var(--fold) * sin(var(--u) * .5turn));
+    --y: calc(396 - var(--half-y) * var(--u) - var(--fold) * (35 + 162 * cos(var(--u) * .5turn)));
+}
+
+/* Два соседних узла задают наклон и ширину полосы. */
+.strip {
+    --v: calc((var(--i) + 1) / 12);
+    --next-x: calc(440 + var(--half-x) * var(--v) + 139 * var(--fold) * sin(var(--v) * .5turn));
+    --next-y: calc(396 - var(--half-y) * var(--v) - var(--fold) * (35 + 162 * cos(var(--v) * .5turn)));
+    transform: matrix(
+        calc(var(--next-x) - var(--x)), calc(var(--next-y) - var(--y)),
+        72, 70, var(--x), var(--y)
+    );
+}
+
+.edge, .galaxy {
+    transform: translate(calc(1px * var(--x)), calc(1px * var(--y)));
+}
+
+.galaxy image {
+    scale: calc(1 - .52 * var(--fold) * var(--fold) * var(--fold));
+}
+
+.leader {
+    --pin-x: 145;
+    --pin-y: 667;
+    transform: matrix(calc(var(--x) - var(--pin-x)), calc(var(--y) - var(--pin-y)), 0, 1, var(--pin-x), var(--pin-y));
+}
+
+.leader + .leader {
+    --pin-x: 706;
+    --pin-y: 130;
+}
+
+.space-notes path {
+    stroke-width: .95;
+}
+
+.route path {
+    stroke-linecap: round;
+}
+
+.from {
+    transform: matrix(calc(var(--ax) - 52), calc(var(--ay) - 524), 0, 1, 52, 524);
+}
+
+.to {
+    transform: matrix(calc(828 - var(--bx)), calc(268 - var(--by)), 0, 1, var(--bx), var(--by));
+}
+
+.route .shortcut {
+    transform: matrix(calc(var(--bx) - var(--ax)), calc(var(--by) - var(--ay)), 0, 1, var(--ax), var(--ay));
+    stroke-width: calc(1.6 * var(--wire));
+}
+
+.origin, .destination {
+    stroke: var(--paper);
+    stroke-width: 2px;
+    fill: var(--red);
+}
+
+.origin {
+    transform: translate(calc(var(--ax) * 1px), calc(var(--ay) * 1px));
+}
+
+.destination {
+    transform: translate(calc(var(--bx) * 1px), calc(var(--by) * 1px));
+}
+
+.ping {
+    stroke: var(--red);
+    fill: none;
+}
+
+/* 06. Сообщение */
+.answer .copy {
+    width: 39cqw;
+}
+
+.answer h2 {
+    font-size: 8.08cqw;
+}
+
+.answer .art {
+    top: 0;
+    left: 44.4cqw;
+    width: 53cqw;
+}
+
+.sound-waves {
+    stroke-width: 2.1;
+}
+
+.voice {
+    stroke: var(--paper);
+    stroke-width: 3.4;
+    fill: none;
+}
+
+#message {
+    font-size: 104px;
+    stroke: none;
+}
+
+.light {
+    fill: var(--paper);
+}
